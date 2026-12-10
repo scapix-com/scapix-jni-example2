@@ -12,7 +12,7 @@
 #include <iostream>
 
 #include <scapix/jni/vm.h>
-#include <scapix/jni/throwable.h>
+#include <scapix/jni/java_exception.h>
 
 #include <scapix/java_api/java/lang/String.h>
 #include <scapix/java_api/java/lang/System.h>
@@ -183,7 +183,7 @@ void exception_example()
 		auto file = java::io::File::new_object("/file.txt");
 		auto reader = java::io::FileReader::new_object(file);
 	}
-	catch (const jni::vm_exception& e)
+	catch (const jni::java_exception& e)
 	{
 		if (auto file_not_found = e.instance_of<java::io::FileNotFoundException>())
 		{
