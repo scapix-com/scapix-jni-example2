@@ -16,7 +16,6 @@ set(SCAPIX_JAVA_API "android-37" CACHE STRING "" FORCE)
 
 find_package(ScapixJavaAPI REQUIRED)
 target_link_libraries(example2 PRIVATE scapix::java_api)
-scapix_java_api_source_group()
 
 # VS debugger: add PATH to jvm.dll
 find_path(JVM_DLL_PATH NAMES "jvm.dll" PATHS "${JAVA_INCLUDE_PATH}/../jre/bin/server" "${JAVA_INCLUDE_PATH}/../bin/server" NO_DEFAULT_PATH)
